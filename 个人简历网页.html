@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>杭籽良 | AI / 软件开发方向</title>
+
+<style>
+
+:root{
+    --primary:#2563eb;
+    --secondary:#dbeafe;
+    --dark:#0f172a;
+    --gray:#64748b;
+    --light:#f8fafc;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Segoe UI","PingFang SC",sans-serif;
+    background:var(--light);
+    color:var(--dark);
+    line-height:1.8;
+}
+
+/* 页面宽度 */
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+}
+
+/* 通用模块 */
+section{
+    padding:96px 0;
+}
+
+h1,h2,h3{
+    font-weight:700;
+}
+
+h2{
+    font-size:36px;
+    margin-bottom:32px;
+}
+
+p{
+    color:var(--gray);
+}
+
+/* ===================== */
+/* 首屏 Hero */
+/* ===================== */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+
+    background:
+        linear-gradient(
+            to right,
+            rgba(255,255,255,0.94),
+            rgba(255,255,255,0.88)
+        ),
+        url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop')
+        center/cover no-repeat;
+}
+
+.hero-content{
+    max-width:700px;
+}
+
+.hero h1{
+    font-size:72px;
+    line-height:1.1;
+    margin-bottom:24px;
+}
+
+.hero .role{
+    font-size:28px;
+    color:var(--primary);
+    font-weight:600;
+    margin-bottom:24px;
+}
+
+.hero .quote{
+    font-size:20px;
+    margin-bottom:40px;
+}
+
+.hero-btn{
+    display:inline-block;
+    padding:16px 32px;
+    background:var(--primary);
+    color:white;
+    text-decoration:none;
+    border-radius:12px;
+    transition:0.3s;
+}
+
+.hero-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* ===================== */
+/* 关于我 */
+/* ===================== */
+
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:20px;
+    object-fit:cover;
+}
+
+/* ===================== */
+/* 卡片 */
+/* ===================== */
+
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:24px;
+}
+
+.card{
+    background:white;
+    padding:32px;
+    border-radius:20px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.05);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.skill-tag{
+    display:inline-block;
+    padding:8px 16px;
+    margin:8px 8px 0 0;
+    background:var(--secondary);
+    color:var(--primary);
+    border-radius:999px;
+    font-size:14px;
+    font-weight:600;
+}
+
+/* ===================== */
+/* 时间线 */
+/* ===================== */
+
+.timeline{
+    position:relative;
+    margin-top:40px;
+}
+
+.timeline::before{
+    content:'';
+    position:absolute;
+    left:20px;
+    top:0;
+    width:4px;
+    height:100%;
+    background:var(--secondary);
+}
+
+.timeline-item{
+    position:relative;
+    padding-left:72px;
+    margin-bottom:56px;
+}
+
+.timeline-item::before{
+    content:'';
+    position:absolute;
+    left:10px;
+    top:8px;
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    background:var(--primary);
+}
+
+.timeline-item h3{
+    font-size:24px;
+    margin-bottom:8px;
+}
+
+.timeline-item .time{
+    color:var(--primary);
+    font-weight:600;
+    margin-bottom:16px;
+}
+
+.highlight{
+    color:var(--dark);
+    font-weight:600;
+}
+
+/* ===================== */
+/* 联系方式 */
+/* ===================== */
+
+.contact{
+    background:var(--dark);
+    color:white;
+    text-align:center;
+}
+
+.contact p{
+    color:#cbd5e1;
+}
+
+.contact-box{
+    margin-top:32px;
+    font-size:20px;
+    font-weight:600;
+}
+
+/* ===================== */
+/* 页脚 */
+/* ===================== */
+
+.footer{
+    background:#020617;
+    color:#94a3b8;
+    text-align:center;
+    padding:24px;
+}
+
+/* ===================== */
+/* 移动端适配 */
+/* ===================== */
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:48px;
+    }
+
+    .hero .role{
+        font-size:22px;
+    }
+
+    .about{
+        grid-template-columns:1fr;
+    }
+
+    section{
+        padding:72px 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===================== -->
+<!-- 首屏 -->
+<!-- ===================== -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <h1>杭籽良</h1>
+
+            <div class="role">
+                AI Agent / 软件开发 / 数据分析方向
+            </div>
+
+            <div class="quote">
+                “习惯用数据验证观点，用代码解决问题。”
+            </div>
+
+            <a href="#projects" class="hero-btn">
+                查看我的实践经历
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================== -->
+<!-- 关于我 -->
+<!-- ===================== -->
+
+<section>
+
+    <div class="container">
+
+        <div class="about">
+
+            <div>
+
+                <h2>认识我</h2>
+
+                <p>
+                    我是方寸大学软件工程专业 2024 级学生，
+                    目前正在持续学习 Python、数据分析与 AI Agent 相关技术方向。
+                </p>
+
+                <br>
+
+                <p>
+                    我更关注问题验证与实际落地，
+                    习惯通过数据、调试与逻辑分析推动问题解决。
+                </p>
+
+                <br>
+
+                <p>
+                    希望未来参与 AI Agent、
+                    软件开发或数据分析相关实践，
+                    持续提升工程能力。
+                </p>
+
+            </div>
+
+            <div>
+
+                <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1000&auto=format&fit=crop" alt="展示图">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================== -->
+<!-- 技术能力 -->
+<!-- ===================== -->
+
+<section style="background:white;">
+
+    <div class="container">
+
+        <h2>能力关键词</h2>
+
+        <div class="card-grid">
+
+            <div class="card">
+
+                <h3>编程语言</h3>
+
+                <div class="skill-tag">Python</div>
+                <div class="skill-tag">Java</div>
+                <div class="skill-tag">C#</div>
+                <div class="skill-tag">C语言</div>
+                <div class="skill-tag">GDScript</div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>开发能力</h3>
+
+                <div class="skill-tag">控制台程序</div>
+                <div class="skill-tag">Bug 调试</div>
+                <div class="skill-tag">逻辑设计</div>
+                <div class="skill-tag">文件存储</div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>分析能力</h3>
+
+                <div class="skill-tag">数据分析</div>
+                <div class="skill-tag">Excel整理</div>
+                <div class="skill-tag">问题拆解</div>
+                <div class="skill-tag">验证思维</div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>综合素质</h3>
+
+                <div class="skill-tag">自学能力</div>
+                <div class="skill-tag">文档撰写</div>
+                <div class="skill-tag">沟通协作</div>
+                <div class="skill-tag">执行力</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================== -->
+<!-- 项目经历 -->
+<!-- ===================== -->
+
+<section id="projects">
+
+    <div class="container">
+
+        <h2>项目与实践经历</h2>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+
+                <h3>学生成绩管理系统</h3>
+
+                <div class="time">
+                    2031.01 - 2031.03
+                </div>
+
+                <p>
+                    独立完成基于 C 语言的控制台程序，
+                    实现学生信息录入、查看、修改、删除功能。
+                </p>
+
+                <p>
+                    使用 AI 工具辅助结构设计并输出技术文档。
+                </p>
+
+                <p class="highlight">
+                    独立编程 / 文档撰写 / 工程思维
+                </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <h3>游戏角色伤害验证分析</h3>
+
+                <div class="time">
+                    2031.07
+                </div>
+
+                <p>
+                    手动采集 90 组伤害数据并记录于 Excel，
+                    结合伤害公式完成验证分析。
+                </p>
+
+                <p class="highlight">
+                    数据思维 / 假设验证 / 批判性分析
+                </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <h3>Godot 游戏开发实践</h3>
+
+                <div class="time">
+                    2032.02
+                </div>
+
+                <p>
+                    自学 Godot 引擎，
+                    独立制作自动射击类小游戏原型。
+                </p>
+
+                <p>
+                    修复碰撞检测、
+                    怪物生成逻辑等问题。
+                </p>
+
+                <p class="highlight">
+                    自学能力 / Bug调试 / 游戏逻辑
+                </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <h3>书院电竞节筹备执行</h3>
+
+                <div class="time">
+                    2031.10
+                </div>
+
+                <p>
+                    协助现场执行与设备摆放，
+                    主动提出设备展示调整建议。
+                </p>
+
+                <p class="highlight">
+                    沟通能力 / 执行力 / 现场协作
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================== -->
+<!-- 个人优势 -->
+<!-- ===================== -->
+
+<section style="background:white;">
+
+    <div class="container">
+
+        <h2>我的特点</h2>
+
+        <div class="card-grid">
+
+            <div class="card">
+
+                <h3>自驱学习</h3>
+
+                <p>
+                    主动学习 Python、
+                    数据分析与 AI Agent 方向内容。
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>数据求证意识</h3>
+
+                <p>
+                    习惯通过数据与验证分析问题，
+                    不轻信未经验证的信息。
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>工程交付意识</h3>
+
+                <p>
+                    注重代码规范、
+                    文档质量与最终成果完整度。
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>问题解决能力</h3>
+
+                <p>
+                    能通过调试、
+                    分析与拆解定位问题。
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================== -->
+<!-- 联系方式 -->
+<!-- ===================== -->
+
+<section class="contact">
+
+    <div class="container">
+
+        <h2>联系我</h2>
+
+        <p>
+            欢迎交流 AI Agent、
+            软件开发或数据分析方向内容。
+        </p>
+
+        <div class="contact-box">
+
+            电话：11451431415926
+
+            <br><br>
+
+            邮箱：your_email@example.com
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================== -->
+<!-- 页脚 -->
+<!-- ===================== -->
+
+<div class="footer">
+
+    © 2026 杭籽良 · Personal Portfolio
+
+</div>
+
+</body>
+</html>
